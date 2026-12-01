@@ -35,10 +35,10 @@ final class ObjectDecor implements Formattable {
         if (this.object == null) {
             formatter.format("NULL");
         } else if (this.object.getClass().isArray()) {
-            formatter.format(this.array());
+            formatter.format("%s", this.array());
         } else {
             formatter.format(
-                new ObjectContentsFormatAction(this.object).run()
+                "%s", new ObjectContentsFormatAction(this.object).run()
             );
         }
     }
